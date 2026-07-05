@@ -3,29 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Di Pietra Connect - ERP</title>
+    <title>Iniciando Di Pietra Connect...</title>
+    
+    <!-- Redirecionamento Primário (Instantâneo) via Meta Tag -->
+    <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbxi1cBWW-OkL61CHH6oBV28S8D9WnnFca0DR1_n-KBe0tJqkVPb9EqB4qHnXNuNizuv/exec">
+    
+    <!-- Fonte e Estilos minimalistas para a tela de transição -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        /* Removemos todas as margens para o sistema encostar nas bordas da tela */
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden; /* Evita que a página crie uma rolagem fantasma */
+        body {
             background-color: #f1f5f9; /* Mesma cor de fundo do seu sistema */
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #475569;
         }
         
-        /* O iframe ocupa 100% do espaço disponível invisivelmente */
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .spinner {
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #2563eb; /* Azul primário da sua paleta */
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.025em;
+        }
+
+        p {
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
-    <!-- Seu Web App do Google rodando perfeitamente por trás -->
-    <iframe src="https://script.google.com/macros/s/AKfycbxi1cBWW-OkL61CHH6oBV28S8D9WnnFca0DR1_n-KBe0tJqkVPb9EqB4qHnXNuNizuv/exec" allowfullscreen></iframe>
+
+    <div class="loader-container">
+        <div class="spinner"></div>
+        <h1>Di Pietra Connect</h1>
+        <p>Conectando ao servidor seguro...</p>
+    </div>
+
+    <!-- Redirecionamento Secundário (Fallback) via JavaScript -->
+    <script>
+        setTimeout(function() {
+            window.location.replace("https://script.google.com/macros/s/AKfycbxi1cBWW-OkL61CHH6oBV28S8D9WnnFca0DR1_n-KBe0tJqkVPb9EqB4qHnXNuNizuv/exec");
+        }, 100); // 100ms de delay apenas para a tela renderizar visualmente
+    </script>
+
 </body>
 </html>
